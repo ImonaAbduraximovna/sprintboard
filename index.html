@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sprintboard</title>
+  <meta name="description" content="A lightweight kanban board with WIP limits, due dates and keyboard controls.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%233a4fb8'/%3E%3Crect x='6' y='7' width='5' height='18' rx='1.5' fill='%23fff'/%3E%3Crect x='13.5' y='7' width='5' height='12' rx='1.5' fill='%23fff'/%3E%3Crect x='21' y='7' width='5' height='7' rx='1.5' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="toolbar">
+    <div class="title">
+      <h1>Sprintboard</h1>
+      <span class="stats" id="stats" aria-live="polite"></span>
+    </div>
+    <div class="tools">
+      <input type="search" id="search" placeholder="Search cards" aria-label="Search cards">
+      <select id="labelFilter" aria-label="Filter by label"></select>
+      <label class="check"><input type="checkbox" id="overdueOnly"> Overdue only</label>
+      <button class="ghost" id="themeToggle" aria-pressed="false">Dark theme</button>
+    </div>
+  </header>
+
+  <main class="board" id="board" aria-label="Board"></main>
+
+  <p class="hint">Drag cards between columns, or focus a card and use <kbd>Alt</kbd> + arrow keys.</p>
+
+  <dialog id="cardDialog" aria-labelledby="dialogTitle">
+    <form id="cardForm" method="dialog">
+      <div class="dialog-head">
+        <h2 id="dialogTitle">Edit card</h2>
+        <button type="button" class="icon" id="closeDialog" aria-label="Close">×</button>
+      </div>
+
+      <label class="field">
+        <span>Title</span>
+        <input name="title" maxlength="140" required>
+      </label>
+
+      <label class="field">
+        <span>Notes</span>
+        <textarea name="description" rows="4" placeholder="Context, links, acceptance criteria"></textarea>
+      </label>
+
+      <fieldset class="field">
+        <legend>Labels</legend>
+        <div class="label-choices" id="labelChoices"></div>
+      </fieldset>
+
+      <div class="field-row">
+        <label class="field"><span>Column</span><select name="column"></select></label>
+        <label class="field"><span>Priority</span><select name="priority"></select></label>
+        <label class="field"><span>Due date</span><input type="date" name="due"></label>
+      </div>
+
+      <div class="dialog-foot">
+        <button type="button" class="danger" id="deleteCard">Delete card</button>
+        <span class="created"></span>
+        <button type="submit" class="primary">Save changes</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" hidden>
+    <span></span>
+    <button class="ghost">Undo</button>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
